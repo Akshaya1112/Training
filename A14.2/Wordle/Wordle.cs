@@ -181,9 +181,13 @@ public class Wordle {
 
    // Helper routine to load strings from a assembly-manifest resource file
    string[] LoadStrings (string file) {
-      using var stream = Assembly.GetExecutingAssembly ().GetManifestResourceStream ($"Wordle.data.{file}")!;
+      using var stream = Assembly.GetExecutingAssembly ()
+                                 .GetManifestResourceStream ($"Wordle.data.{file}")
+                         ?? throw new InvalidOperationException ($"Resource not found: {file}");
       using var reader = new StreamReader (stream);
-      return reader.ReadToEnd ().Split ('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+      return reader.ReadToEnd ()
+                   .Split ('\n', StringSplitOptions.TrimEntries
+                                 | StringSplitOptions.RemoveEmptyEntries);
    }
 
    // Print the final result
