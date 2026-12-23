@@ -53,6 +53,7 @@ public class Wordle {
    /// <summary>Updates the game state based on the key the user pressed</summary>
    public void UpdateGameState (ConsoleKeyInfo info) {
       mBadWord = null;
+      if (GameOver) return;
       if (info.Key is ConsoleKey.LeftArrow or ConsoleKey.Backspace && mX > 0) {
          // First, handle left / backspace to erase the last character
          Set (--mX, mY, ' ');
@@ -120,13 +121,13 @@ public class Wordle {
    // Color of a letter in the guess grid
    ConsoleColor CellColor (int x, int y) {
       char ch = mGuess[y][x];
-      ConsoleColor color = Gray;
-      if (y < mY) {
-         color = DarkGray;
-         if (mWord[x] == ch) color = Green;
-         else if (mWord.Contains (ch)) color = Blue;
-      }
-      return color;
+      if (y >= mY) return Gray;
+      if (mWord[x] == ch) return Green;
+      // Copies of ch not matched exactly, minus those already taken by earlier misplaced letters
+      string guess = mGuess[y];
+      int free = Enumerable.Range (0, 5).Count (i => mWord[i] == ch && guess[i] != ch);
+      int used = Enumerable.Range (0, x).Count (i => guess[i] == ch && mWord[i] != ch);
+      return used < free ? Blue : DarkGray;
    }
 
    // Character shown in the guess grid
@@ -168,14 +169,14 @@ public class Wordle {
 
    // Color of a key in the 'keyboard' at the bottom
    ConsoleColor KeyColor (char ch) {
-      string recent = mY == 0 ? "     " : mGuess[mY - 1];
       ConsoleColor color = White;                                 // Not yet used
-      if (mGuess.Take (mY).Any (a => a.Contains (ch))) color = DarkGray;    // Already used
-      if (recent.Contains (ch) && mWord.Contains (ch)) {
-         color = Blue;     // Used in an incorrect position in the recent guess
-         int a = recent.IndexOf (ch), b = mWord.IndexOf (ch);
-         if (a == b) color = Green;
-      }
+      for (int y = 0; y < mY; y++)
+         for (int x = 0; x < 5; x++) {
+            if (mGuess[y][x] != ch) continue;
+            var cell = CellColor (x, y);
+            if (cell == Green) return Green;
+            if (cell == Blue || color == White) color = cell;
+         }
       return color;
    }
 

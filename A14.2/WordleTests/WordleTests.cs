@@ -6,7 +6,6 @@
 // Tests the Wordle game: keys, colors and win / loss handling
 // ------------------------------------------------------------------------------------------------
 using System.Diagnostics;
-using System.Runtime.CompilerServices;
 
 namespace WordleTests;
 
@@ -34,6 +33,34 @@ public class WordleTest {
    /// <summary>Six wrong guesses</summary>
    [TestMethod]
    public void Lost () => Check ("ABOUT", "ALERT\rCRANE\rSLATE\rPLANT\rBRAIN\rTRACE\r", "Lost.txt");
+
+   /// <summary>A rejected word is erased with Backspace and a valid one typed</summary>
+   [TestMethod]
+   public void InvalidFixed () => Check ("ABOUT", "XXXXX\r\b\b\b\b\bALERT\r", "InvalidFixed.txt");
+
+   /// <summary>Backspace works in a later row</summary>
+   [TestMethod]
+   public void LaterRow () => Check ("ABOUT", "ALERT\rCRAXX\b\bNE\r", "LaterRow.txt");
+
+   /// <summary>A repeated letter is colored only as often as it is in the secret</summary>
+   [TestMethod]
+   public void Repeated () => Check ("ABOUT", "BIBLE\r", "Repeated.txt");
+
+   /// <summary>A key keeps its best color</summary>
+   [TestMethod]
+   public void KeyColor () => Check ("ABOUT", "ALERT\rCRANE\r", "KeyColor.txt");
+
+   /// <summary>Keys sent after a win change nothing</summary>
+   [TestMethod]
+   public void AfterWin () => Check ("ABOUT", "ABOUT\rA\b<\r", "AfterWin.txt");
+
+   /// <summary>Keys sent after a loss change nothing</summary>
+   [TestMethod]
+   public void AfterLoss () => Check ("ABOUT", "ALERT\rCRANE\rSLATE\rPLANT\rBRAIN\rTRACE\rA\b<\r", "AfterLoss.txt");
+
+   /// <summary>Correct guess on the sixth try</summary>
+   [TestMethod]
+   public void WonSixth () => Check ("ABOUT", "ALERT\rCRANE\rSLATE\rPLANT\rBRAIN\rABOUT\r", "WonSixth.txt");
    #endregion
 
    #region Implementation -------------------------------------------
@@ -48,31 +75,32 @@ public class WordleTest {
       return new (c, key, false, false, false);
    }
 
-   // Forces the secret word, then sends the keys
-   static Wordle Play (string secret, string keys) {
+   // Forces the secret word, then sends the keys, saving the board after each one
+   static void Play (string secret, string keys, StreamWriter writer) {
       var game = new Wordle (secret);
       game.SelectWord ();
-      foreach (char c in keys) game.UpdateGameState (Key (c));
-      return game;
+      foreach (char c in keys) {
+         game.UpdateGameState (Key (c));
+         game.SaveBoard (writer);
+         writer.WriteLine ();
+      }
    }
 
-   // Saves the board to Actual_<file> and compares it with Ref\<file> in the project folder.
+   // Saves the board after each key to Actual_<file> and compares it with Ref\<file> in the output folder.
    // If they differ, WinMerge opens (see CheckTextFilesEqual) and the test fails.
-   static void Check (string secret, string keys, string file, [CallerFilePath] string source = "") {
-      string reference = Path.Combine (Path.GetDirectoryName (source)!, "Ref", file);
-      string actual = Path.Combine (AppContext.BaseDirectory, "Actual_" + file);
+   static void Check (string secret, string keys, string file) {
+      string reference = Path.Join (AppContext.BaseDirectory, "Ref", file);
+      string actual = Path.Join (AppContext.BaseDirectory, $"Actual_{file}");
+      Assert.IsTrue (File.Exists (reference), $"Reference file missing: {reference}");
       using (var writer = new StreamWriter (actual))
-         Play (secret, keys).SaveBoard (writer);
-      if (!File.Exists (reference)) File.WriteAllText (reference, "");   // so WinMerge can show the difference
+         Play (secret, keys, writer);
       Assert.IsTrue (CheckTextFilesEqual (reference, actual), $"Boards differ:\n  {reference}\n  {actual}");
    }
 
-   // Compares two text files (ignoring line-ending style). If they differ,
-   // starts WinMerge to show a visual diff and waits until it is closed.
+   // Compares two text files if they differ,starts WinMerge to show a visual diff
    static bool CheckTextFilesEqual (string f1, string f2) {
       if (File.ReadAllText (f1).ReplaceLineEndings () == File.ReadAllText (f2).ReplaceLineEndings ()) return true;
-      var p = Process.Start (WINMERGE, $"\"{f1}\" \"{f2}\"");
-      p?.WaitForExit ();
+      if (File.Exists (WINMERGE)) Process.Start (WINMERGE, $"\"{f1}\" \"{f2}\"");
       return false;
    }
    #endregion
