@@ -1,0 +1,72 @@
+ B  *  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+ B  I  *  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+ B  I  B  *  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+ B  I  B  L  *
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+ B  I  B  L  E
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+[B](I)(B)(L)(E)
+ *  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A [B] C  D (E) F  G
+ H (I) J  K (L) M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+

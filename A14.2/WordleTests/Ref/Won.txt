@@ -1,0 +1,145 @@
+ A  *  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+ A  L  *  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+ A  L  E  *  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+ A  L  E  R  *
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+ A  L  E  R  T
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+ A  B  C  D  E  F  G
+ H  I  J  K  L  M  N
+ O  P  Q  R  S  T  U
+ V  W  X  Y  Z
+
+{A}(L)(E)(R){T}
+ *  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+{A} B  C  D (E) F  G
+ H  I  J  K (L) M  N
+ O  P  Q (R) S {T} U
+ V  W  X  Y  Z
+
+{A}(L)(E)(R){T}
+ A  *  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+{A} B  C  D (E) F  G
+ H  I  J  K (L) M  N
+ O  P  Q (R) S {T} U
+ V  W  X  Y  Z
+
+{A}(L)(E)(R){T}
+ A  B  *  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+{A} B  C  D (E) F  G
+ H  I  J  K (L) M  N
+ O  P  Q (R) S {T} U
+ V  W  X  Y  Z
+
+{A}(L)(E)(R){T}
+ A  B  O  *  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+{A} B  C  D (E) F  G
+ H  I  J  K (L) M  N
+ O  P  Q (R) S {T} U
+ V  W  X  Y  Z
+
+{A}(L)(E)(R){T}
+ A  B  O  U  *
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+{A} B  C  D (E) F  G
+ H  I  J  K (L) M  N
+ O  P  Q (R) S {T} U
+ V  W  X  Y  Z
+
+{A}(L)(E)(R){T}
+ A  B  O  U  T
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+{A} B  C  D (E) F  G
+ H  I  J  K (L) M  N
+ O  P  Q (R) S {T} U
+ V  W  X  Y  Z
+
+{A}(L)(E)(R){T}
+{A}{B}{O}{U}{T}
+ *  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+ .  .  .  .  .
+
+{A}{B} C  D (E) F  G
+ H  I  J  K (L) M  N
+{O} P  Q (R) S {T}{U}
+ V  W  X  Y  Z
+You found the word in 2 tries
+
